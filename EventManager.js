@@ -1,5 +1,6 @@
 const cheerio = require('cheerio');
 const { parseChannelPage, runWithConcurrency } = require('./ChannelManager');
+const { pickEventLogo } = require('./eventLogos');
 
 const SPORT_PATHS = ['/mlb', '/nhl', '/nfl', '/nba', '/ncaaf', '/ncaab', '/soccer', '/ppv'];
 
@@ -108,6 +109,7 @@ class EventManager {
             league: listing.league,
             startSec: listing.startSec,
             endSec: listing.startSec + durSec,
+            logo: pickEventLogo({ league: listing.league, name: listing.name }),
           });
         } catch (e) {
           console.error(`[events] ${listing.href}: ${e.message}`);
@@ -149,7 +151,7 @@ class EventManager {
         continue;
       }
       seenChids.add(e.chid);
-      items.push({ name: `${e.league}: ${e.name}`, chid: e.chid });
+      items.push({ name: `${e.league}: ${e.name}`, chid: e.chid, logo: e.logo });
       programmesByChid[e.chid] = [
         { title: `${e.league}: ${e.name}`, startTime: e.startSec, endTime: e.endSec },
       ];

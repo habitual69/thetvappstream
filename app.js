@@ -32,7 +32,7 @@ app.get('/channels.m3u', async (req, res) => {
       for (const ev of eventManager.listEvents()) {
         chno++;
         m3u +=
-          `\n#EXTINF:-1 tvg-id="${ev.chid}" tvg-chno="${chno}" group-title="${ev.league}", ${ev.name}` +
+          `\n#EXTINF:-1 tvg-id="${ev.chid}" tvg-chno="${chno}" tvg-logo="${ev.logo || ''}" group-title="${ev.league}", ${ev.name}` +
           `\n${base}/channel/${ev.chid}`;
       }
     }
